@@ -59,7 +59,7 @@ get_q <- function(l){
 	df <- tibble(value="0", Display=pluck(l, "QuestionText"), Class="Question")
 	choices <- bind_rows( map(pluck(l, "Choices"), as_tibble), .id='value') 
 	choices <- mutate(choices, Class='Choices')
-	if( vec_depth(pluck(l, "Answers"))>3 ) {
+	if( pluck_depth(pluck(l, "Answers"))>3 ) {
 		warning("Skipping Answers for special matrix questions.")
 		return(bind_rows(df, choices))
 	}
